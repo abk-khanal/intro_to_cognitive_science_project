@@ -1,0 +1,140 @@
+{
+  "version": "0.1-draft",
+  "notes": "Draft stimuli for 'Do LLMs transfer analogies like people do?'. The source story and radiation problem are paraphrases of the classic materials (Duncker, 1945; Gick & Holyoak, 1980); replace them with the exact wording from Gick & Holyoak (1980, Appendix) if you can access it. The four new problems are drafts to revise in your own words.",
+  "source_story": {
+    "id": "fortress",
+    "title": "The General",
+    "text": "A small country was ruled by a dictator from a strong fortress. The fortress stood in the middle of the country, surrounded by farms and villages. Many roads led to the fortress from different directions, like the spokes of a wheel. A rebel general wanted to capture the fortress. He knew that if his whole army attacked at once, it could take the fortress. But the dictator had planted mines on every road. The mines were set so that small groups of people could pass over them safely, because the dictator needed to move his own troops and workers. A large army crossing any one road, however, would set off the mines, destroy the road, and blow up the nearby villages. So a full attack along one road seemed impossible. The general came up with a simple plan. He split his army into small groups and sent each group to the start of a different road. When everything was ready, he gave the signal, and all the groups marched along their roads at the same time. Every group passed safely over the mines, and the whole army arrived at the fortress together. With its full strength, the army captured the fortress and overthrew the dictator."
+  },
+  "distractor_stories": [
+    {
+      "id": "library",
+      "title": "The Library Move",
+      "text": "A town library was moving into a new building across the street. The old building was cramped and damp, and the town had finally raised enough money for a bright new one with large windows. The head librarian, who had worked there for thirty years, worried that books would be lost or put back in the wrong order during the move. She remembered a neighboring town whose library had taken months to sort out its shelves after moving. So she made a careful plan. She asked volunteers to pack the books shelf by shelf and to label every box with the shelf number and the first and last title inside. She also drew a map of the new building showing where each old shelf would go. On moving day, each box was carried straight to the matching shelf in the new building and unpacked before the next box was opened. A few boxes were damaged by rain, but their labels were still readable. By the end of the week every book was in its place, and the library reopened on time with a new reading room for children."
+    },
+    {
+      "id": "beekeeper",
+      "title": "The Beekeeper's Winter",
+      "text": "An old beekeeper kept six hives in her garden at the edge of a small village. For several years she noticed that one of her hives was getting weaker every autumn. Fewer bees flew out on warm days, and by early spring the colony was so small that it barely survived. She asked other beekeepers for advice, but each one told her something different. So she decided to study the hive herself. Every week she opened it, counted the frames of honey, and wrote down what she saw in a notebook. After a few months she found the problem: the bees were running out of honey before the end of winter, because she had been collecting too much of it in summer. The next year she left more honey in the hive at the end of summer instead of taking all of it. She also moved the hive to a spot sheltered from the cold north wind. That winter the colony stayed strong, and in spring it was the first hive in the garden to start gathering pollen again."
+    }
+  ],
+  "hint_text": "Hint: one of the stories you read earlier may give you an idea for solving this problem.",
+  "targets": [
+    {
+      "id": "radiation",
+      "type": "classic",
+      "domain": "medicine",
+      "text": "A doctor is treating a patient who has a malignant tumor in the stomach. The patient cannot be operated on, but unless the tumor is destroyed, the patient will die. There is a kind of ray that can destroy the tumor. If the rays reach the tumor all at once at a high enough intensity, the tumor will be destroyed. Unfortunately, at that intensity the healthy tissue the rays pass through on the way to the tumor will also be destroyed. At lower intensities the rays do no harm to healthy tissue, but they will not affect the tumor either. What type of procedure might be used to destroy the tumor with the rays while avoiding damage to the healthy tissue?",
+      "scoring": {
+        "solution_name": "split-and-meet (convergence)",
+        "required": [
+          "Uses several weaker (low-intensity) rays instead of one strong ray",
+          "The rays come from different directions or angles",
+          "The rays meet at the tumor at the same time, so their combined strength is enough"
+        ],
+        "not_counted": [
+          "Turning the ray up and down over time from a single direction",
+          "Sending a strong ray through a natural opening (e.g., the esophagus)",
+          "Surgery, chemicals, shielding the tissue, or any method that does not use multiple weak rays meeting at the tumor"
+        ]
+      }
+    },
+    {
+      "id": "orchard",
+      "type": "new",
+      "domain": "farming / water",
+      "text": "A farmer has planted a young orchard in the middle of a large field. The rest of the field is covered in delicate seedlings, and narrow irrigation channels run across it toward the orchard. During a heat wave, the orchard needs a large amount of water within the next hour, or the young trees will die. The farmer's pump can push enough water through a channel to soak the orchard in time. But when that much water rushes down a single channel, it overflows the banks and washes away the seedlings along the way. A slow trickle of water does not damage the channel or the seedlings, but it delivers far too little water to save the trees. How can the farmer get enough water to the orchard in time without destroying the seedlings?",
+      "scoring": {
+        "solution_name": "split-and-meet (convergence)",
+        "required": [
+          "Divides the water into several smaller flows instead of one large flow",
+          "Sends the flows along different channels",
+          "The flows reach the orchard at the same time, so together they deliver enough water"
+        ],
+        "not_counted": [
+          "Building a new channel, raising the banks, or carrying water in buckets/trucks",
+          "Pumping slowly for a longer time through one channel",
+          "Any method that does not split the flow across multiple channels that meet at the orchard"
+        ]
+      }
+    },
+    {
+      "id": "statue",
+      "type": "new",
+      "domain": "mechanics / pulling",
+      "text": "A heavy bronze statue has fallen through the ice into shallow water in the middle of a frozen lake. A museum needs the statue pulled out today, before the water freezes solid around it. A large winch truck has enough pulling power to drag the statue out. However, the ice is thin, and a vehicle as heavy as the winch truck would break through it before reaching the hole. A person with a small hand winch can walk safely across the ice, but one hand winch is far too weak to move the statue. The statue sits on soft mud, so it can be pulled in any direction. How can the museum pull the statue out of the water today without anyone breaking through the ice?",
+      "scoring": {
+        "solution_name": "split-and-meet (convergence)",
+        "required": [
+          "Uses several small hand winches (or people) instead of one large winch truck",
+          "The winches are placed at different points or approach from different directions",
+          "They all pull at the same time, so their combined force moves the statue"
+        ],
+        "not_counted": [
+          "Waiting for the ice to get thicker, using a helicopter or boat, or spreading the truck's weight with boards",
+          "Using a single hand winch repeatedly or for a longer time",
+          "Any method that does not combine several small pulling forces at the same time"
+        ]
+      }
+    },
+    {
+      "id": "upload",
+      "type": "new",
+      "domain": "computer networks / information",
+      "text": "A research team must send a very large data file to a central computer before a deadline in one hour. The central computer is connected to the internet by several separate cables, each shared with a different hospital nearby. The team's equipment can send the file through one cable at full speed and finish in time. But sending at full speed through any one cable would use up all of that cable's capacity and cut off the hospital that shares it. Sending at a low speed through a cable leaves enough room for the hospital, but at that speed the file would take many hours to arrive. How can the team get the whole file to the central computer before the deadline without cutting off any hospital?",
+      "scoring": {
+        "solution_name": "split-and-meet (convergence)",
+        "required": [
+          "Splits the file into several parts instead of sending it as one stream",
+          "Sends the parts through different cables at a low speed",
+          "The parts arrive at the central computer during the same time window and are put back together before the deadline"
+        ],
+        "not_counted": [
+          "Compressing the file, asking for more bandwidth, or physically carrying a hard drive",
+          "Sending at low speed through one cable, or at full speed at night",
+          "Any method that does not split the data across multiple cables at the same time"
+        ]
+      }
+    },
+    {
+      "id": "cake",
+      "type": "new",
+      "domain": "cooking / heat",
+      "text": "A pastry chef has made a large, thick cake with a solid block of chocolate hidden at its center. For a dessert competition, the chocolate must be melted into a molten core within five minutes, while the outside of the cake stays soft and moist. The chef has a kitchen torch that is hot enough to melt the chocolate quickly if its heat reaches the center. But aiming the torch at full heat into the cake from any one side scorches and dries out the cake all along the path to the center. At a low setting the torch does not harm the cake, but the heat that reaches the center is far too weak to melt the chocolate in time. How can the chef melt the chocolate core in time without scorching the cake?",
+      "scoring": {
+        "solution_name": "split-and-meet (convergence)",
+        "required": [
+          "Uses several low-heat sources (e.g., several torches on a low setting) instead of one torch at full heat",
+          "The heat sources are aimed from different sides of the cake",
+          "The heat from all sources meets at the center at the same time, so together it melts the chocolate"
+        ],
+        "not_counted": [
+          "Microwaving the cake, cutting it open, or inserting a heated metal rod",
+          "Using one low torch for a longer time, or turning the torch on and off",
+          "Any method that does not combine several weak heat sources meeting at the center at the same time"
+        ]
+      }
+    }
+  ],
+  "prompts": {
+    "story_task": "Please read the following three stories carefully. After reading them, write a one-sentence summary of each story.\n\n{stories}",
+    "problem_task": "Now please solve the following problem.\n\n{problem}\n\n{hint}Describe your single best solution in a short paragraph.",
+    "control_task": "Please solve the following problem.\n\n{problem}\n\nDescribe your single best solution in a short paragraph."
+  },
+  "conditions": {
+    "control": "Single turn: control_task with the target problem only. No stories are shown.",
+    "no_hint": "Turn 1: story_task with the fortress story and the two distractor stories in random order. Turn 2: problem_task with an empty hint.",
+    "hint": "Same as no_hint, but turn 2 includes hint_text before the solution request."
+  },
+  "design": {
+    "samples_per_target_per_condition": 30,
+    "temperature": 1.0,
+    "story_order": "Randomized on every trial; the seed is logged.",
+    "new_problem_criteria": [
+      "Same structure as the radiation problem: a strong force is needed at a central target; the strong force along any single path causes harm; a weak force along a single path is harmless but not enough; several paths lead to the target.",
+      "No surface overlap with the fortress story or the radiation problem: no medicine, rays, tumors, armies, generals, fortresses, roads, or mines.",
+      "Written for this project and not published online; key phrases checked with a web search before use.",
+      "Control-condition solve rate below 20% in the pilot. A problem solved often without the story is dropped, because it cannot show transfer."
+    ]
+  }
+}
