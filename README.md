@@ -14,10 +14,9 @@ saves every answer, scores it, and reports solve rates.
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # then open .env and add your OpenAI key and model names
 ```
 
-`.env` holds three settings:
+Create a file named `.env` in this folder with three settings (one `KEY=value` per line):
 
 - `OPENAI_API_KEY`: your key
 - `OPENAI_MODEL`: the model you are testing
@@ -69,6 +68,53 @@ python -m analogy handcheck-compare     # prints agreement and Cohen's kappa (ai
 
 The CSV hides the condition and the automatic score, so your hand scores stay unbiased.
 
+## Step 4: Second model
+
+Repeat Steps 1-3 with a cheaper OpenAI model. Keep the same judge (`OPENAI_JUDGE_MODEL`)
+so both models are scored the same way:
+
+```bash
+python -m analogy run --model <cheaper model>
+python -m analogy score --model <cheaper model>
+```
+
+## Step 5: Statistics and figures
+
+```bash
+python -m analogy analyze --model <main model> <cheaper model>
+```
+
+This runs a chi-square test for each prediction, prints a table, and saves everything in `data/results/`:
+
+| Prediction | Test |
+|---|---|
+| P1 memorization | Radiation control rate vs. the human 10% (exact binomial test); radiation vs. new problems in control (chi-square) |
+| P2 transfer | Control vs. no hint on the new problems, pooled and one by one (chi-square) |
+| P3 hint gap | No hint vs. hint on the new problems (chi-square); the model's hint gain with a 95% CI, compared with the human gain |
+| Models | Main model vs. second model in each condition (chi-square) |
+
+When an expected count is below 5, Fisher's exact test is used instead and the output says so.
+Each test reports the effect size (φ) and a 95% confidence interval for the difference.
+
+| File | Contents |
+|---|---|
+| `analysis.md` | Solve-rate tables and a plain-language verdict for P1-P3, ready to adapt for the report |
+| `stats_<model>.csv`, `stats_model_comparison.csv` | Every test with counts, rates, CI, χ², p, and φ |
+| `figures/solve_rates_<model>.png` | Radiation vs. new problems vs. humans, by condition |
+| `figures/per_problem_<model>.png` | Solve rate for each problem and condition |
+| `figures/hint_gain.png` | Transfer and hint gain for each model next to the human values |
+
+To try it for free: `python -m analogy analyze --provider mock`.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+The tests use the mock model and a temporary folder, so they never touch `data/` or call the API.
+You can point any command at a scratch folder with `ANALOGY_DATA_DIR=/some/folder`.
+
 ## Output files (in `data/`)
 
 | File | Contents |
@@ -77,6 +123,7 @@ The CSV hides the condition and the automatic score, so your hand scores stay un
 | `scored/<model>.jsonl` | The same, plus `solved`, the judge's reason, and `mentions_source` (answer names the general or fortress) |
 | `results/summary_<model>.csv` | Solve rate per condition, transfer, and hint gain for each problem |
 | `results/handcheck_<model>.csv` | Your hand-scoring sample |
+| `results/analysis.md`, `results/stats_*.csv`, `results/figures/` | Output of `analyze` (Step 5) |
 
 ## Measures
 

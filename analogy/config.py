@@ -6,7 +6,8 @@ from pathlib import Path
 # Project root = the folder that contains this package.
 ROOT = Path(__file__).resolve().parent.parent
 STIMULI_PATH = ROOT / "stimuli.json"
-DATA_DIR = ROOT / "data"
+# ANALOGY_DATA_DIR lets you test in a scratch folder without touching the real data/.
+DATA_DIR = Path(os.environ.get("ANALOGY_DATA_DIR") or ROOT / "data")
 RAW_DIR = DATA_DIR / "raw"          # one JSONL file of answers per model
 SCORED_DIR = DATA_DIR / "scored"    # the same answers plus scores
 RESULTS_DIR = DATA_DIR / "results"  # summary tables and hand-check files

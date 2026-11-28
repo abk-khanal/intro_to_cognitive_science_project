@@ -41,7 +41,21 @@ def main() -> None:
         sp = sub.add_parser(name, help=helptext)
         add_model_args(sp)
 
+    an = sub.add_parser("analyze", help="Chi-square tests for P1-P3, figures, and analysis.md.")
+    an.add_argument("--provider", default="openai", choices=["openai", "mock"])
+    an.add_argument("--model", nargs="+", help="One or more models to analyze and compare (first one = baseline).")
+    an.add_argument("--no-figures", action="store_true", help="Skip the PNG figures.")
+
     args = p.parse_args()
+    if args.command == "analyze":
+        from .analysis import analyze
+        default = env("OPENAI_MODEL") if args.provider == "openai" else "mock-model"
+        models = args.model or ([default] if default else [])
+        if not models:
+            raise SystemExit("Choose models with --model or set OPENAI_MODEL in .env.")
+        analyze(models, figures=not args.no_figures)
+        return
+
     stimuli = load_stimuli()
     model = args.model or (env("OPENAI_MODEL") if args.provider == "openai" else "mock-model")
     if not model:
