@@ -40,6 +40,8 @@ def main() -> None:
                            ("handcheck-compare", "Compare your hand scores with the automatic scores.")]:
         sp = sub.add_parser(name, help=helptext)
         add_model_args(sp)
+        if name == "handcheck-compare":
+            sp.add_argument("--file", help="Hand-scored CSV (default: data/results/handcheck_<model>.csv).")
 
     an = sub.add_parser("analyze", help="Chi-square tests for P1-P3, figures, and analysis.md.")
     an.add_argument("--provider", default="openai", choices=["openai", "mock"])
@@ -81,7 +83,7 @@ def main() -> None:
     elif args.command == "handcheck-export":
         export_handcheck(model)
     elif args.command == "handcheck-compare":
-        compare_handcheck(model)
+        compare_handcheck(model, args.file)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import json
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from .config import RAW_DIR, RESULTS_DIR, SCORED_DIR, model_slug
 from .runner import read_jsonl
@@ -125,9 +126,9 @@ def cohens_kappa(a: list[int], b: list[int]) -> float:
     return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
 
 
-def compare_handcheck(model: str) -> None:
+def compare_handcheck(model: str, path=None) -> None:
     slug = model_slug(model)
-    path = RESULTS_DIR / f"handcheck_{slug}.csv"
+    path = Path(path) if path else RESULTS_DIR / f"handcheck_{slug}.csv"
     judge = {r["trial_id"]: r["solved"] for r in read_jsonl(SCORED_DIR / f"{slug}.jsonl")}
     mine, theirs, disagreements = [], [], []
     with open(path, encoding="utf-8") as f:
