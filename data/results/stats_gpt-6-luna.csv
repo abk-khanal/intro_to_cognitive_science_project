@@ -1,0 +1,9 @@
+prediction,group,a_label,a_solved,a_n,a_rate,b_label,b_solved,b_n,b_rate,diff,ci_low,ci_high,method,statistic,df,p,effect_name,effect,note
+P1,control condition,new problems,0,90,0.0,radiation,30,30,1.0,1.0,0.8793309638667844,1.0,chi-square (Yates),114.72592592592594,1,9.036175300089297e-27,phi,1.0,
+P2,new problems (pooled),control,0,90,0.0,no hint,53,90,0.5888888888888889,0.5888888888888889,0.4778139878787723,0.6848679604611112,chi-square (Yates),72.31020650720546,1,1.8389383075148454e-17,phi,0.6460052899517691,
+P2,cake,control,0,30,0.0,no hint,1,30,0.03333333333333333,0.03333333333333333,-0.08344597699099238,0.16670391146115726,Fisher exact,nan,nan,1.0,phi,0.13018891098082386,"some expected counts below 5, so Fisher's exact test was used"
+P2,orchard,control,0,30,0.0,no hint,30,30,1.0,1.0,0.8394678176173436,1.0,chi-square (Yates),56.06666666666667,1,7.005482072490365e-14,phi,1.0,
+P2,pinwheel,control,0,30,0.0,no hint,22,30,0.7333333333333333,0.7333333333333333,0.5223766159741414,0.8581733675241899,chi-square (Yates),31.650717703349287,1,1.845463830340483e-08,phi,0.760885910252682,
+P2,radiation,control,30,30,1.0,no hint,30,30,1.0,0.0,-0.11351339476145195,0.11351339476145195,none,nan,nan,1.0,phi,0.0,"every answer had the same score, so the groups cannot differ"
+P3,new problems (pooled),no hint,53,90,0.5888888888888889,hint,62,90,0.6888888888888889,0.09999999999999998,-0.03985119863345932,0.23454149231300123,chi-square (Yates),1.5411371237458193,1,0.21444862591344752,phi,0.10409668775392325,
+P3,radiation,no hint,30,30,1.0,hint,30,30,1.0,0.0,-0.11351339476145195,0.11351339476145195,none,nan,nan,1.0,phi,0.0,"every answer had the same score, so the groups cannot differ"

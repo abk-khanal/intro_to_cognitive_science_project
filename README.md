@@ -117,6 +117,15 @@ You can point any command at a scratch folder with `ANALOGY_DATA_DIR=/some/folde
 
 ## Output files (in `data/`)
 
+**The data from the final run is included in this repository.** It uses stimuli v0.3, `gpt-6-luna` and
+`gpt-4.1-mini-2025-04-14`, scored by `gpt-5.5-2026-04-23`, and was collected on Nov 29, 2026. Running new
+trials adds to these files, so point `ANALOGY_DATA_DIR` at another folder to experiment without changing them.
+`results/handcheck_<model>_scored.csv` holds the author's blind hand scores (κ = 0.97 against the judge).
+
+Pilot data used to screen the new problems is in `archive/pilot_v0.1/` (first drafts, `gpt-6-luna` only) and
+`archive/pilot_v0.3/` (final pilot, both models). The second round's results for the problems that were
+later replaced (statue, the first magnetic-latch version) were not kept.
+
 | File | Contents |
 |---|---|
 | `raw/<model>.jsonl` | Every trial: full conversation, answer, exact model version, temperature, story order, seed, token usage, time |
